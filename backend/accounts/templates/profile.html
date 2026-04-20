@@ -1,0 +1,935 @@
+{% extends "base.html" %}
+
+{% block title %}Profile | AI E-Learning{% endblock %}
+
+{% block content %}
+<style> 
+    /* ===== PROFILE PAGE STYLES - FULL SCREEN ===== */
+    .profile-page {
+        width: 100%;
+        min-height: calc(100vh - 140px);
+        background: var(--light-gray);
+    }
+
+    .profile-page .main-content {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 30px 40px;
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    /* Profile Header - Full Width */
+    .profile-header {
+        background: linear-gradient(135deg, var(--primary-blue) 0%, var(--dark-blue) 100%);
+        color: white;
+        padding: 2.5rem 3rem;
+        border-radius: 16px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        border-left: 6px solid var(--academic-gold);
+        display: flex;
+        align-items: center;
+        gap: 40px;
+        width: 100%;
+    }
+
+    .profile-avatar {
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--academic-gold) 0%, #ecc94b 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3.5rem;
+        color: white;
+        font-weight: bold;
+        border: 5px solid rgba(255, 255, 255, 0.3);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        flex-shrink: 0;
+    }
+
+    .profile-info {
+        flex: 1;
+    }
+
+    .profile-info h1 {
+        font-family: var(--font-heading);
+        font-size: 2.8rem;
+        margin-bottom: 0.5rem;
+        font-weight: 700;
+    }
+
+    .profile-subtitle {
+        font-size: 1.2rem;
+        opacity: 0.9;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .profile-badges {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .badge {
+        background: rgba(255, 255, 255, 0.2);
+        padding: 0.6rem 1.4rem;
+        border-radius: 20px;
+        font-size: 0.95rem;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s ease;
+    }
+
+    .badge:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: translateY(-2px);
+    }
+
+    /* Main Profile Grid - 3 Columns */
+    .profile-main-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 30px;
+        width: 100%;
+    }
+
+    @media (max-width: 1200px) {
+        .profile-main-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .profile-main-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    /* Profile Card Styles */
+    .profile-card {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+        border: 1px solid var(--medium-gray);
+        overflow: hidden;
+        transition: all 0.3s ease;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .profile-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        border-color: var(--accent-blue);
+    }
+
+    .profile-card-header {
+        background: linear-gradient(90deg, var(--primary-blue) 0%, var(--dark-blue) 100%);
+        color: white;
+        padding: 1.5rem 2rem;
+        border-bottom: 3px solid var(--academic-gold);
+    }
+
+    .profile-card-header h3 {
+        margin: 0;
+        font-family: var(--font-heading);
+        font-size: 1.4rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .profile-card-header h3 i {
+        color: var(--academic-gold);
+    }
+
+    .profile-card-body {
+        padding: 2rem;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Info Items */
+    .info-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        padding: 1.2rem 0;
+        border-bottom: 1px solid var(--light-gray);
+    }
+
+    .info-item:last-child {
+        border-bottom: none;
+    }
+
+    .info-label {
+        font-weight: 600;
+        color: var(--secondary-blue);
+        font-size: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .info-label i {
+        color: var(--accent-blue);
+        width: 20px;
+        text-align: center;
+    }
+
+    .info-value {
+        color: var(--text-gray);
+        font-size: 1rem;
+        text-align: right;
+        max-width: 60%;
+    }
+
+    /* Progress Section */
+    .progress-section {
+        margin-top: auto;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--light-gray);
+    }
+
+    .progress-item {
+        margin: 1rem 0;
+    }
+
+    .progress-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 0.5rem;
+    }
+
+    .progress-title {
+        font-weight: 600;
+        color: var(--secondary-blue);
+        font-size: 0.95rem;
+    }
+
+    .progress-percentage {
+        color: var(--accent-blue);
+        font-weight: 600;
+        font-size: 0.95rem;
+    }
+
+    .progress-bar {
+        height: 8px;
+        background: var(--medium-gray);
+        border-radius: 4px;
+        overflow: hidden;
+    }
+
+    .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--accent-blue) 0%, var(--primary-blue) 100%);
+        border-radius: 4px;
+        transition: width 1s ease-in-out;
+    }
+
+    /* Academic Performance Card */
+    .academic-performance {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+        border: 1px solid var(--medium-gray);
+        padding: 2.5rem;
+        width: 100%;
+        grid-column: 1 / -1;
+    }
+
+    .academic-performance h3 {
+        color: var(--primary-blue);
+        font-family: var(--font-heading);
+        font-size: 1.6rem;
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.8rem;
+        border-bottom: 2px solid var(--light-blue);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .performance-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 25px;
+        margin-top: 1.5rem;
+    }
+
+    .performance-card {
+        background: var(--light-gray);
+        padding: 1.8rem;
+        border-radius: 10px;
+        text-align: center;
+        border: 1px solid var(--medium-gray);
+        transition: all 0.3s ease;
+    }
+
+    .performance-card:hover {
+        background: white;
+        border-color: var(--accent-blue);
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .performance-card i {
+        font-size: 2.5rem;
+        color: var(--academic-gold);
+        margin-bottom: 1rem;
+    }
+
+    .performance-number {
+        font-size: 2.8rem;
+        font-weight: 700;
+        color: var(--primary-blue);
+        font-family: var(--font-heading);
+        margin-bottom: 0.5rem;
+    }
+
+    .performance-label {
+        color: var(--text-gray);
+        font-size: 1rem;
+        font-weight: 500;
+    }
+
+    /* Current Courses Section */
+    .courses-section {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+        border: 1px solid var(--medium-gray);
+        padding: 2.5rem;
+        width: 100%;
+    }
+
+    .courses-section h3 {
+        color: var(--primary-blue);
+        font-family: var(--font-heading);
+        font-size: 1.6rem;
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.8rem;
+        border-bottom: 2px solid var(--light-blue);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .courses-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+        margin-top: 1.5rem;
+    }
+
+    .course-card {
+        background: white;
+        border-radius: 10px;
+        padding: 1.8rem;
+        border: 1px solid var(--medium-gray);
+        transition: all 0.3s ease;
+        border-left: 4px solid var(--accent-blue);
+    }
+
+    .course-card:hover {
+        border-color: var(--accent-blue);
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .course-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 1rem;
+    }
+
+    .course-title {
+        color: var(--primary-blue);
+        font-size: 1.3rem;
+        font-weight: 600;
+        margin: 0;
+    }
+
+    .course-code {
+        color: var(--text-gray);
+        font-size: 0.9rem;
+        font-family: monospace;
+        background: var(--light-gray);
+        padding: 0.3rem 0.8rem;
+        border-radius: 4px;
+    }
+
+    .course-instructor {
+        color: var(--text-gray);
+        font-size: 0.95rem;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .course-stats {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.9rem;
+        color: var(--text-gray);
+        margin-bottom: 1.5rem;
+    }
+
+    /* Action Buttons */
+    .profile-actions {
+        display: flex;
+        gap: 15px;
+        margin-top: 2rem;
+        flex-wrap: wrap;
+    }
+
+    .btn {
+        padding: 1rem 2rem;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border: none;
+        min-width: 200px;
+    }
+
+    .btn-primary {
+        background: linear-gradient(90deg, var(--accent-blue) 0%, var(--dark-blue) 100%);
+        color: white;
+    }
+
+    .btn-primary:hover {
+        background: linear-gradient(90deg, var(--dark-blue) 0%, var(--primary-blue) 100%);
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(49, 130, 206, 0.3);
+    }
+
+    .btn-secondary {
+        background: white;
+        color: var(--text-gray);
+        border: 1px solid var(--medium-gray);
+    }
+
+    .btn-secondary:hover {
+        background: var(--light-gray);
+        border-color: var(--accent-blue);
+        color: var(--accent-blue);
+        transform: translateY(-3px);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+        .profile-page .main-content {
+            padding: 25px 30px;
+        }
+        
+        .profile-header {
+            padding: 2rem;
+        }
+        
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            font-size: 3rem;
+        }
+        
+        .profile-info h1 {
+            font-size: 2.2rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .profile-page .main-content {
+            padding: 20px;
+        }
+        
+        .profile-header {
+            flex-direction: column;
+            text-align: center;
+            gap: 25px;
+        }
+        
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            font-size: 2.5rem;
+        }
+        
+        .profile-info h1 {
+            font-size: 2rem;
+        }
+        
+        .profile-badges {
+            justify-content: center;
+        }
+        
+        .btn {
+            min-width: 100%;
+            justify-content: center;
+        }
+        
+        .courses-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .profile-page .main-content {
+            padding: 15px;
+        }
+        
+        .profile-header {
+            padding: 1.5rem;
+        }
+        
+        .profile-info h1 {
+            font-size: 1.6rem;
+        }
+        
+        .profile-subtitle {
+            font-size: 1rem;
+        }
+        
+        .profile-card-body {
+            padding: 1.5rem;
+        }
+        
+        .academic-performance,
+        .courses-section {
+            padding: 1.5rem;
+        }
+    }
+</style>
+
+<div class="profile-page">
+    <div class="main-content">
+        <!-- Profile Header -->
+        <div class="profile-header">
+            <div class="profile-avatar">
+                {{ request.user.username|slice:":2"|upper }}
+            </div>
+            <div class="profile-info">
+                <h1>profile</h1>
+
+                
+
+
+                <p class="profile-subtitle">
+                    <i class="fas fa-graduation-cap"></i> BSc Software Engineering | Year 2 Student
+                </p>
+                <div class="profile-badges">
+                    <div class="badge">
+                        <i class="fas fa-user-check"></i> Active Student
+                    </div>
+                    <div class="badge">
+                        <i class="fas fa-award"></i> Dean's List
+                    </div>
+                    <div class="badge">
+                        <i class="fas fa-star"></i> Top 10% Performer
+                    </div>
+                    <div class="badge">
+                        <i class="fas fa-trophy"></i> Research Award
+                    </div>
+                    <div class="badge">
+                        <i class="fas fa-certificate"></i> Certified AI Learner
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Profile Grid -->
+        <div class="profile-main-grid">
+            <!-- Personal Information Card -->
+            <div class="profile-card">
+                <div class="profile-card-header">
+                    <h3><i class="fas fa-user-circle"></i> Personal Information</h3>
+                </div>
+                <div class="profile-card-body">
+                    <div class="info-item">
+                        <span class="info-label">
+                            <i class="fas fa-id-card"></i> Student ID
+                        </span>
+                        <span class="info-value"> id
+</span>
+
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">
+                            <i class="fas fa-envelope"></i> Email
+                        </span>
+                        <span class="info-value">
+    {{ request.user.email }}
+</span>
+
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">
+                            <i class="fas fa-phone"></i> Phone
+                        </span>
+                        <span class="info-value">+254 712 345 678</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">
+                            <i class="fas fa-venus-mars"></i> Gender
+                        </span>
+                        <span class="info-value">Male</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">
+                            <i class="fas fa-calendar"></i> Date of Birth
+                        </span>
+                        <span class="info-value">January 15, 2002</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">
+                            <i class="fas fa-map-marker-alt"></i> Address
+                        </span>
+                        <span class="info-value">Nairobi, Kenya</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">
+                            <i class="fas fa-globe"></i> Nationality
+                        </span>
+                        <span class="info-value">Kenyan</span>
+                    </div>
+                    
+                    <div class="progress-section">
+                        <div class="progress-item">
+                            <div class="progress-header">
+                                <span class="progress-title">Profile Completion</span>
+                                <span class="progress-percentage">85%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 85%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Academic Details Card -->
+            <div class="profile-card">
+                <div class="profile-card-header">
+                    <h3><i class="fas fa-graduation-cap"></i> Academic Details</h3>
+                </div>
+                <div class="profile-card-body">
+                    <div class="info-item">
+                        <span class="info-label">
+                            <i class="fas fa-book"></i> Program
+                        </span>
+                        <span class="info-value">course</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">
+                            <i class="fas fa-level-up-alt"></i> Academic Year
+                        </span>
+                        <span class="info-value">Year  Student</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">
+                            <i class="fas fa-university"></i> Department
+                        </span>
+                        <span class="info-value">Computing and Informatics</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">
+                            <i class="fas fa-check-circle"></i> Status
+                        </span>
+                        <span class="info-value">Active</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">
+                            <i class="fas fa-calendar-alt"></i> Enrollment Date
+                        </span>
+                        <span class="info-value">September 5, 2023</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">
+                            <i class="fas fa-graduation-cap"></i> Expected Graduation
+                        </span>
+                        <span class="info-value">June 2026</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">
+                            <i class="fas fa-chart-line"></i> Current GPA
+                        </span>
+                        <span class="info-value">3.75 / 4.0</span>
+                    </div>
+                    
+                    <div class="progress-section">
+                        <div class="progress-item">
+                            <div class="progress-header">
+                                <span class="progress-title">Academic Progress</span>
+                                <span class="progress-percentage">65%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 65%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Learning Statistics Card -->
+            <div class="profile-card">
+                <div class="profile-card-header">
+                    <h3><i class="fas fa-chart-bar"></i> Learning Statistics</h3>
+                </div>
+                <div class="profile-card-body">
+                    <div class="info-item">
+                        <span class="info-label">
+                            <i class="fas fa-clock"></i> Total Study Hours
+                        </span>
+                        <span class="info-value">248 hours</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">
+                            <i class="fas fa-check-circle"></i> Completed Modules
+                        </span>
+                        <span class="info-value">12 of 16</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">
+                            <i class="fas fa-tasks"></i> Assignments Submitted
+                        </span>
+                        <span class="info-value">45 assignments</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">
+                            <i class="fas fa-comments"></i> Forum Participation
+                        </span>
+                        <span class="info-value">87 discussions</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">
+                            <i class="fas fa-robot"></i> AI Tutor Sessions
+                        </span>
+                        <span class="info-value">56 sessions</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">
+                            <i class="fas fa-calendar-check"></i> Attendance Rate
+                        </span>
+                        <span class="info-value">94%</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">
+                            <i class="fas fa-award"></i> Certificates Earned
+                        </span>
+                        <span class="info-value">8 certificates</span>
+                    </div>
+                    
+                    <div class="progress-section">
+                        <div class="progress-item">
+                            <div class="progress-header">
+                                <span class="progress-title">Learning Engagement</span>
+                                <span class="progress-percentage">92%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 92%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Academic Performance Section -->
+        <div class="academic-performance">
+            <h3><i class="fas fa-trophy"></i> Academic Performance Overview</h3>
+            
+            <div class="performance-grid">
+                <div class="performance-card">
+                    <i class="fas fa-graduation-cap"></i>
+                    <div class="performance-number">3.75</div>
+                    <div class="performance-label">Cumulative GPA</div>
+                </div>
+                <div class="performance-card">
+                    <i class="fas fa-percentage"></i>
+                    <div class="performance-number">94%</div>
+                    <div class="performance-label">Attendance Rate</div>
+                </div>
+                <div class="performance-card">
+                    <i class="fas fa-check-double"></i>
+                    <div class="performance-number">92%</div>
+                    <div class="performance-label">Assignment Completion</div>
+                </div>
+                <div class="performance-card">
+                    <i class="fas fa-book-open"></i>
+                    <div class="performance-number">8</div>
+                    <div class="performance-label">Current Units</div>
+                </div>
+                <div class="performance-card">
+                    <i class="fas fa-medal"></i>
+                    <div class="performance-number">Top 10%</div>
+                    <div class="performance-label">Class Ranking</div>
+                </div>
+                <div class="performance-card">
+                    <i class="fas fa-brain"></i>
+                    <div class="performance-number">Expert</div>
+                    <div class="performance-label">AI Learning Level</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Current Courses Section -->
+        <div class="courses-section">
+            <h3><i class="fas fa-book-open"></i> Current Courses and Progress</h3>
+            
+            <div class="courses-grid">
+                <div class="course-card">
+                    <div class="course-header">
+                        <h4 class="course-title">Software Engineering</h4>
+                        <span class="course-code">CS301</span>
+                    </div>
+                    <p class="course-instructor">
+                        <i class="fas fa-chalkboard-teacher"></i> Dr. Sarah Johnson
+                    </p>
+                    <div class="course-stats">
+                        <span><i class="far fa-clock"></i> 45 hours</span>
+                        <span><i class="fas fa-tasks"></i> 8 modules</span>
+                        <span><i class="fas fa-chart-line"></i> 85%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 85%"></div>
+                    </div>
+                </div>
+
+                <div class="course-card">
+                    <div class="course-header">
+                        <h4 class="course-title">Data Structures and Algorithms</h4>
+                        <span class="course-code">CS302</span>
+                    </div>
+                    <p class="course-instructor">
+                        <i class="fas fa-chalkboard-teacher"></i> Prof. Michael Chen
+                    </p>
+                    <div class="course-stats">
+                        <span><i class="far fa-clock"></i> 60 hours</span>
+                        <span><i class="fas fa-tasks"></i> 10 modules</span>
+                        <span><i class="fas fa-chart-line"></i> 72%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 72%"></div>
+                    </div>
+                </div>
+
+                <div class="course-card">
+                    <div class="course-header">
+                        <h4 class="course-title">Database Systems</h4>
+                        <span class="course-code">CS303</span>
+                    </div>
+                    <p class="course-instructor">
+                        <i class="fas fa-chalkboard-teacher"></i> Dr. Emma Wilson
+                    </p>
+                    <div class="course-stats">
+                        <span><i class="far fa-clock"></i> 50 hours</span>
+                        <span><i class="fas fa-tasks"></i> 9 modules</span>
+                        <span><i class="fas fa-chart-line"></i> 45%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 45%"></div>
+                    </div>
+                </div>
+
+                <div class="course-card">
+                    <div class="course-header">
+                        <h4 class="course-title">Machine Learning</h4>
+                        <span class="course-code">CS304</span>
+                    </div>
+                    <p class="course-instructor">
+                        <i class="fas fa-chalkboard-teacher"></i> Prof. David Kim
+                    </p>
+                    <div class="course-stats">
+                        <span><i class="far fa-clock"></i> 70 hours</span>
+                        <span><i class="fas fa-tasks"></i> 12 modules</span>
+                        <span><i class="fas fa-chart-line"></i> 30%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 30%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="profile-actions">
+            <a href="{% url 'profile' %}" class="btn btn-primary">
+                <i class="fas fa-edit"></i> Edit Profile Information
+            </a>
+            
+            <button class="btn btn-secondary">
+                <i class="fas fa-download"></i> Download Academic Transcript
+            </button>
+            <button class="btn btn-secondary">
+                <i class="fas fa-print"></i> Print Academic Report
+            </button>
+            <button class="btn btn-secondary">
+                <i class="fas fa-envelope"></i> Contact Academic Advisor
+            </button>
+            <button class="btn btn-secondary">
+                <i class="fas fa-cog"></i> Privacy Settings
+            </button>
+            <button class="btn btn-secondary">
+                <i class="fas fa-share-alt"></i> Share Profile
+            </button>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Animate progress bars on page load
+        const progressFills = document.querySelectorAll('.progress-fill');
+        progressFills.forEach(fill => {
+            const width = fill.style.width;
+            fill.style.width = '0%';
+            setTimeout(() => {
+                fill.style.width = width;
+            }, 300);
+        });
+
+        // Add hover effects to cards
+        const profileCards = document.querySelectorAll('.profile-card, .performance-card, .course-card');
+        profileCards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-8px)';
+            });
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Add click effects to buttons
+        const buttons = document.querySelectorAll('.btn');
+        buttons.forEach(button => {
+            button.addEventListener('mousedown', function() {
+                this.style.transform = 'translateY(1px)';
+            });
+            button.addEventListener('mouseup', function() {
+                this.style.transform = 'translateY(0)';
+            });
+            button.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    });
+</script>
+{% endblock %}

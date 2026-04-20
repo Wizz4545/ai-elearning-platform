@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="quiz-result">
+
+<h1>{{ quiz.title }} Results</h1>
+
+<h2>Your Score</h2>
+
+<p>{{ score }} / {{ total }}</p>
+
+{% if score == total %}
+
+<p style="color:green;">Excellent! Perfect score.</p>
+
+{% elif score >= total|divisibleby:2 %}
+
+<p style="color:orange;">Good job! Keep practicing.</p>
+
+{% else %}
+
+<p style="color:red;">You should review this lesson.</p>
+
+{% endif %}
+
+<a href="{% url 'dashboard' %}" class="back-btn">
+Return to Dashboard
+</a>
+
+</div>
+
+{% endblock %}

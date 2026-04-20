@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="progress-page">
+
+    <!-- HEADER -->
+    <div class="progress-header">
+
+        <h1>📊 My Progress</h1>
+        <p>Track your academic growth and performance insights.</p>
+
+    </div>
+
+
+    <!-- TOP STATS -->
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <h3>Overall Progress</h3>
+            <span>{{ percentage }}%</span>
+        </div>
+
+        <div class="stat-card">
+            <h3>Attendance</h3>
+            <span>85%</span>
+        </div>
+
+        <div class="stat-card">
+            <h3>Quiz Average</h3>
+            <span>72%</span>
+        </div>
+
+        <div class="stat-card">
+            <h3>CAT Average</h3>
+            <span>68%</span>
+        </div>
+
+    </div>
+
+
+    <!-- MAIN GRID -->
+    <div class="progress-grid">
+
+        <!-- LEFT -->
+        <div>
+
+            <!-- Progress Bar -->
+            <div class="dashboard-card">
+
+                <h2>Course Completion</h2>
+
+                <div class="big-progress">
+
+                    <div class="big-fill" style="width:{{ percentage }}%;"></div>
+
+                </div>
+
+                <p>{{ completed }} of {{ total }} lessons completed</p>
+
+            </div>
+
+
+            <!-- Recent Results -->
+            <div class="dashboard-card">
+
+                <h2>Recent Performance</h2>
+
+                <div class="result-row">
+                    <span>Quiz 1</span>
+                    <strong>80%</strong>
+                </div>
+
+                <div class="result-row">
+                    <span>CAT 1</span>
+                    <strong>70%</strong>
+                </div>
+
+                <div class="result-row">
+                    <span>Quiz 2</span>
+                    <strong>75%</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT -->
+        <div>
+
+            <!-- Motivation -->
+            <div class="dashboard-card">
+
+                <h2>AI Insight</h2>
+
+                <div class="insight-box">
+                    🤖 You're improving steadily. Continue revising weak areas to boost CAT performance.
+                </div>
+
+            </div>
+
+
+            <!-- Strengths -->
+            <div class="dashboard-card">
+
+                <h2>Strong Topics</h2>
+
+                <div class="tag green">SQL Basics</div>
+                <div class="tag green">ER Modeling</div>
+
+            </div>
+
+
+            <!-- Weak Areas -->
+            <div class="dashboard-card">
+
+                <h2>Needs Improvement</h2>
+
+                <div class="tag red">Joins</div>
+                <div class="tag red">Normalization</div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

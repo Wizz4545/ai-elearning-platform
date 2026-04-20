@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="quiz-container">
+
+<h1>{{ quiz.title }}</h1>
+
+<form method="POST" action="{% url 'submit_quiz' quiz.id %}">
+
+{% csrf_token %}
+
+{% for question in questions %}
+
+<div class="question-card">
+
+<h3>{{ forloop.counter }}. {{ question.question_text }}</h3>
+
+{% for answer in question.answers.all %}
+
+<label class="answer-option">
+
+<input type="radio"
+name="question_{{ question.id }}"
+value="{{ answer.id }}">
+
+{{ answer.answer_text }}
+
+</label>
+
+<br>
+
+{% endfor %}
+
+</div>
+
+{% endfor %}
+
+<button type="submit" class="submit-quiz-btn">
+Submit Quiz
+</button>
+
+</form>
+
+</div>
+
+{% endblock %}

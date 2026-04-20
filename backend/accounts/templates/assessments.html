@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="assessments-page">
+
+    <!-- HEADER -->
+    <div class="assess-header">
+
+        <h1>📝 Assessments</h1>
+        <p>Track CATs, Exams, Results, and academic grading progress.</p>
+
+    </div>
+
+
+    <!-- SUMMARY -->
+    <div class="summary-row">
+
+        <div class="summary-card">
+            <h3>Completed</h3>
+            <span>1 / 4</span>
+        </div>
+
+        <div class="summary-card">
+            <h3>Current Grade</h3>
+            <span>18%</span>
+        </div>
+
+        <div class="summary-card">
+            <h3>Next Assessment</h3>
+            <span>CAT 2</span>
+        </div>
+
+    </div>
+
+
+    <!-- ASSESSMENTS GRID -->
+    <div class="assessment-grid">
+
+        <!-- CAT 1 -->
+        <div class="assessment-box completed">
+
+            <div class="top-row">
+                <h2>CAT 1</h2>
+                <span class="status done">Completed</span>
+            </div>
+
+            <p>Weight: 10%</p>
+            <p>Score: 80%</p>
+
+            <a href="#" class="small-btn">
+                View Result
+            </a>
+
+        </div>
+
+
+        <!-- CAT 2 -->
+        <div class="assessment-box active">
+
+            <div class="top-row">
+                <h2>CAT 2</h2>
+                <span class="status available">Available</span>
+            </div>
+
+            <p>Weight: 10%</p>
+            <p>Ready to attempt</p>
+
+            <a href="#" class="small-btn">
+                Start CAT
+            </a>
+
+        </div>
+
+
+        <!-- CAT 3 -->
+        <div class="assessment-box locked">
+
+            <div class="top-row">
+                <h2>CAT 3</h2>
+                <span class="status locked-text">Locked</span>
+            </div>
+
+            <p>Weight: 10%</p>
+            <p>Complete required lessons first</p>
+
+            <button disabled class="disabled-btn">
+                🔒 Locked
+            </button>
+
+        </div>
+
+
+        <!-- FINAL EXAM -->
+        <div class="assessment-box exam">
+
+            <div class="top-row">
+                <h2>Final Exam</h2>
+                <span class="status exam-text">Pending</span>
+            </div>
+
+            <p>Weight: 70%</p>
+            <p>Unlock after CAT completion</p>
+
+            <button disabled class="disabled-btn">
+                Awaiting Unlock
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- GRADE BAR -->
+    <div class="grade-card">
+
+        <h2>Overall Weighted Grade</h2>
+
+        <div class="grade-bar">
+            <div class="grade-fill" style="width:18%;"></div>
+        </div>
+
+        <p>18% accumulated so far</p>
+
+    </div>
+
+</div>
+
+{% endblock %}

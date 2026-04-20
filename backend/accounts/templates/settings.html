@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+
+{% block title %}Settings | AI E-Learning{% endblock %}
+
+{% block content %}
+
+<style>
+ :root {
+            --primary-blue: #1a365d;
+            --secondary-blue: #2d3748;
+            --accent-blue: #3182ce;
+            --light-blue: #ebf8ff;
+            --dark-blue: #2a4365;
+            --academic-gold: #d69e2e;
+            --light-gray: #f7fafc;
+            --medium-gray: #e2e8f0;
+            --text-gray: #4a5568;
+            --success-green: #38a169;
+            --font-heading: 'Merriweather', serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+
+
+        /* ===== SETTINGS PAGE ===== */
+        .settings-page .main-content {
+            display: block;
+            max-width: 1000px;
+            margin: 20px auto;
+            text-align: left;
+        }
+
+        .settings-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .settings-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+            border: 1px solid var(--medium-gray);
+        }
+
+        .settings-card h3 {
+            margin-top: 0;
+            margin-bottom: 15px;
+            color: var(--primary-blue);
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--light-blue);
+        }
+
+        .settings-option {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .settings-option:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .btn-secondary {
+            margin-top: 10px;
+            padding: 8px 16px;
+            border: 1px solid var(--medium-gray);
+            background: white;
+            color: var(--text-gray);
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: var(--light-gray);
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
+        }
+
+        
+    </style>
+
+<body class="settings-page">
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <h2>Settings</h2>
+
+        <!-- SETTINGS SECTIONS -->
+        <div class="settings-container">
+
+            <!-- ACCOUNT -->
+            <div class="settings-card">
+                <h3>Account Settings</h3>
+                <p>Email: johndoe@email.com</p>
+                <p>Password: ********</p>
+                <button class="btn-secondary">Change Password</button>
+            </div>
+
+            <!-- NOTIFICATIONS -->
+            <div class="settings-card">
+                <h3>Notification Settings</h3>
+                <label>
+                    <input type="checkbox" checked>
+                    Email Notifications
+                </label><br>
+                <label>
+                    <input type="checkbox">
+                    SMS Notifications
+                </label>
+            </div>
+
+            <!-- PRIVACY -->
+            <div class="settings-card">
+                <h3>Privacy & Security</h3>
+                <label>
+                    <input type="checkbox" checked>
+                    Show profile to lecturers
+                </label><br>
+                <label>
+                    <input type="checkbox">
+                    Enable two-factor authentication
+                </label>
+            </div>
+
+            <!-- AI PREFERENCES -->
+            <div class="settings-card">
+                <h3>AI Learning Preferences</h3>
+                <p>Recommendation Mode: Adaptive</p>
+                <p>Difficulty Adjustment: Automatic</p>
+                <button class="btn-secondary">Edit AI Preferences</button>
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+{% endblock %}
+

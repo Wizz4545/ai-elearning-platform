@@ -1,0 +1,281 @@
+
+    <!-- NAVBAR -->
+    {% extends "base.html" %}
+
+{% block title %}AI Preferences | AI E-Learning{% endblock %}
+
+{% block content %}
+
+
+<!-- your existing AI form stays here -->
+
+    <style>
+         :root {
+            --primary-blue: #1a365d;
+            --secondary-blue: #2d3748;
+            --accent-blue: #3182ce;
+            --light-blue: #ebf8ff;
+            --dark-blue: #2a4365;
+            --academic-gold: #d69e2e;
+            --light-gray: #f7fafc;
+            --medium-gray: #e2e8f0;
+            --text-gray: #4a5568;
+            --success-green: #38a169;
+            --font-heading: 'Merriweather', serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+       
+
+        /* ===== AI PREFERENCES PAGE ===== */
+        .ai-page .main-content {
+            display: block;
+            max-width: 900px;
+            margin: 20px auto;
+        }
+
+        .page-description {
+            color: var(--text-gray);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .ai-form {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 1.5rem;
+        }
+
+        .ai-card {
+            background: white;
+            line-height: 1.4;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+            padding: 20px;
+            text-align: left;
+            border: 1px solid var(--medium-gray);
+        }
+
+        .ai-card h3 {
+            margin-top: 0;
+            margin-bottom: 15px;
+            color: var(--primary-blue);
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--light-blue);
+        }
+
+        .ai-card select {
+            padding: 8px 12px;
+            border: 2px solid var(--medium-gray);
+            border-radius: 6px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            width: 100%;
+            max-width: 300px;
+            transition: border 0.3s ease;
+            background: white;
+        }
+
+        .ai-card select:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.1);
+        }
+
+        .ai-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, var(--accent-blue) 0%, #4c96e8 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(90deg, var(--dark-blue) 0%, var(--accent-blue) 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(49, 130, 206, 0.3);
+        }
+
+        .option-group {
+            margin: 1rem 0;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 10px 0;
+            padding: 8px;
+            border-radius: 6px;
+            transition: background 0.2s ease;
+        }
+
+        .option:hover {
+            background: var(--light-gray);
+        }
+
+        .option input[type="checkbox"] {
+            accent-color: var(--accent-blue);
+            width: 18px;
+            height: 18px;
+        }
+
+        .option input[type="radio"] {
+            accent-color: var(--accent-blue);
+        }
+
+        .option-label {
+            font-weight: 500;
+            color: var(--secondary-blue);
+        }
+
+        .option-description {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            margin-left: 26px;
+            margin-top: 2px;
+        }
+
+        
+        
+    </style>
+    
+    <body class="ai-page">
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <h2>AI Learning Preferences</h2>
+        <p class="page-description">
+            Customize how the system adapts learning content and recommendations to suit your needs.
+        </p>
+
+        <form class="ai-form">
+
+            <!-- LEARNING PACE -->
+            <div class="ai-card">
+                <h3>Learning Pace</h3>
+                <label class="option">
+                    <input type="radio" name="pace" value="slow" checked>
+                    <span>Slow (More explanations and revision)</span>
+                </label>
+
+                <label class="option">
+                    <input type="radio" name="pace" value="medium">
+                    <span>Medium (Balanced pace)</span>
+                </label>
+
+                <label class="option">
+                    <input type="radio" name="pace" value="fast">
+                    <span>Fast (Quick progression)</span>
+                </label>
+
+            </div>
+
+            <!-- LEARNING STYLE -->
+            <div class="ai-card">
+                <h3>Preferred Learning Style</h3>
+                <select id="learningStyle">
+                    <option>Visual (Diagrams & Charts)</option>
+                    <option>Text-Based</option>
+                    <option>Video Lessons</option>
+                    <option>Practice-Oriented</option>
+                </select>
+            </div>
+
+            <!-- DIFFICULTY -->
+           <div class="ai-card">
+    <h3>Difficulty Adaptation</h3>
+    <label class="option">
+        <input type="checkbox" id="difficultyAdaptation" checked>
+        <span>Automatically adjust difficulty based on performance</span>
+    </label>
+</div>
+
+
+            <!-- RECOMMENDATIONS -->
+            <div class="ai-card">
+    <h3>AI Recommendations</h3>
+
+    <label class="option">
+        <input type="checkbox" id="recommendMaterials" checked>
+        <span>Recommend additional learning materials</span>
+    </label>
+
+    <label class="option">
+        <input type="checkbox" id="suggestRevision">
+        <span>Suggest revision topics</span>
+    </label>
+</div>
+
+
+            <!-- FEEDBACK -->
+            <div class="ai-card">
+                <h3>AI Feedback</h3>
+                <label class="option">
+                    <input type="radio" name="feedback" value="minimal" checked>
+                    Minimal feedback
+                </label><br>
+                <label class="option">
+                    <input type="radio" name="feedback" value="detailed">
+                    Detailed feedback with explanations
+                </label>
+            </div>
+            
+
+            <!-- ACTION BUTTONS -->
+            <div class="ai-actions">
+                <button type="submit" class="btn-primary">Save Preferences</button>
+                <button type="reset" class="btn-secondary">Cancel</button>
+            </div>
+
+            <h2>AI Recommendations</h2>
+
+            <ul>
+
+            {% for rec in recommendations %}
+
+            <li>🤖 {{ rec }}</li>
+
+            {% empty %}
+
+            <li>No recommendations yet</li>
+
+            {% endfor %}
+
+            </ul>
+
+            
+
+        </form>
+
+    </main>
+    <script src="js/ai-preferences.js"></script>
+</body>
+{% endblock %}
+
+
+
+

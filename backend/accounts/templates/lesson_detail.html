@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="lesson-layout">
+
+    <!-- LEFT SIDE : LESSON CONTENT -->
+    <div class="lesson-main">
+
+        <div class="lesson-card">
+
+            <h1 class="lesson-title">{{ lesson.title }}</h1>
+
+            <div class="lesson-text">
+                {{ lesson.content }}
+            </div>
+
+        </div>
+
+        <!-- VIDEO -->
+        {% if lesson.video_url %}
+        <div class="lesson-card">
+
+            <h3>Lesson Video</h3>
+
+            <iframe width="100%" height="400"
+                src="{{ lesson.video_url }}"
+                frameborder="0"
+                allowfullscreen>
+            </iframe>
+
+        </div>
+        {% endif %}
+
+    </div>
+
+
+    <!-- RIGHT SIDE : LESSON RESOURCES -->
+    <div class="lesson-sidebar">
+
+        <!-- NOTES -->
+        <div class="resource-card">
+
+            <h3>Lesson Notes</h3>
+
+            {% if lesson.notes_file %}
+                <a href="{{ lesson.notes_file.url }}" class="download-btn" target="_blank">
+                    📄 Download Lesson Notes
+                </a>
+            {% else %}
+                <p>No notes available</p>
+            {% endif %}
+
+        </div>
+
+
+        <!-- QUIZ -->
+        <div class="resource-card">
+
+            <h3>Lesson Quiz</h3>
+
+            <ul class="quiz-list">
+
+            {% for quiz in lesson.quizzes.all %}
+
+                <li>
+                    {{ quiz.title }}
+                    <br>
+                    <a href="{% url 'quiz_detail' quiz.id %}" class="quiz-btn">Start Quiz</a>
+                </li>
+
+            {% empty %}
+
+                <li>No quiz available</li>
+
+            {% endfor %}
+
+            </ul>
+
+        </div>
+
+        <h3>Lesson Progress</h3>
+
+        {% if progress %}
+
+        <p style="color:green;">✔ Lesson Completed</p>
+
+        {% else %}
+
+        <a href="{% url 'complete_lesson' lesson.id %}" class="complete-btn">
+        ✔ Mark Lesson Complete
+        </a>
+
+        {% endif %}
+
+    </div>
+   
+
+</div>
+
+{% endblock %}

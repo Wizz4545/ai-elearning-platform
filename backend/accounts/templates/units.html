@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="units-page">
+
+    <div class="page-header">
+        <h1>My Units</h1>
+        <p>Continue learning and track your academic progress.</p>
+    </div>
+
+    <div class="units-grid">
+
+        {% for course in courses %}
+
+        <div class="unit-card">
+
+            <div class="unit-top">
+                <div class="unit-icon">📘</div>
+
+                <div>
+                    <h2>{{ course.name }}</h2>
+                    <p>{{ course.modules.count }} Topics</p>
+                </div>
+            </div>
+
+            <div class="progress-section">
+
+                <div class="progress-label">
+                    Progress
+                </div>
+
+                <div class="progress-bar">
+
+                    <div class="progress-fill" style="width:65%;"></div>
+
+                </div>
+
+                <span>65%</span>
+
+            </div>
+
+            <a href="{% url 'course_detail' course.id %}" class="unit-btn">
+                Open Unit
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="course-container">
+
+<h1>{{ course.name }}</h1>
+
+<h2>Course Content</h2>
+
+{% for item in items %}
+
+    <!-- MODULE -->
+    {% if item.type == "module" %}
+
+    <div class="module-card">
+
+        <h3>{{ item.data.title }}</h3>
+
+        <h4>Lessons</h4>
+
+        <ul>
+
+        {% for lesson in item.data.lessons.all %}
+
+            <li>
+
+                📘 <strong>{{ lesson.title }}</strong>
+
+                <a href="{% url 'lesson_detail' lesson.id %}">
+                Open Lesson
+                </a>
+
+                <!-- QUIZZES -->
+                <ul>
+
+                {% for quiz in lesson.quizzes.all %}
+
+                    <li>
+                        📝 {{ quiz.title }}
+                        <a href="{% url 'quiz_detail' quiz.id %}">
+                        Start Quiz
+                        </a>
+                    </li>
+
+                {% empty %}
+
+                    <li>No quizzes for this lesson</li>
+
+                {% endfor %}
+
+                </ul>
+
+            </li>
+
+        {% empty %}
+
+            <li>No lessons yet</li>
+
+        {% endfor %}
+
+        </ul>
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- CAT / EXAM -->
+    {% if item.type == "assessment" %}
+
+    <div class="assessment-card">
+
+    <h3>{{ item.data.title }}</h3>
+
+    {% if item.unlocked %}
+
+    <a href="{% url 'assessment_detail' item.data.id %}">
+    Start Assessment
+    </a>
+
+    {% else %}
+
+    <p style="color:red;">🔒 Complete lessons to unlock</p>
+
+{% endif %}
+
+</div>
+
+{% endif %}
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

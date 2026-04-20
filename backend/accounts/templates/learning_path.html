@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="learning-page">
+
+    <!-- HEADER -->
+    <div class="ai-header">
+
+        <div>
+            <h1>🤖 AI Learning Path</h1>
+            <p>Your personalized academic roadmap powered by AI.</p>
+        </div>
+
+    </div>
+
+
+    <!-- MAIN GRID -->
+    <div class="learning-grid">
+
+        <!-- LEFT SIDE -->
+        <div class="main-column">
+
+            <!-- NEXT STEP -->
+            <div class="ai-card">
+
+                <h2>Recommended Next Step</h2>
+
+                <div class="next-step-box">
+                    📘 Complete Database Indexing
+                </div>
+
+                <a href="#" class="primary-btn">
+                    Start Now
+                </a>
+
+            </div>
+
+
+            <!-- RECOMMENDATIONS -->
+            <div class="ai-card">
+
+                <h2>AI Recommendations</h2>
+
+                <ul class="recommend-list">
+
+                    {% for rec in recommendations %}
+
+                    <li>🤖 {{ rec }}</li>
+
+                    {% empty %}
+
+                    <li>No recommendations available.</li>
+
+                    {% endfor %}
+
+                </ul>
+
+            </div>
+
+
+            <!-- STUDY PLAN -->
+            <div class="ai-card">
+
+                <h2>7-Day Study Plan</h2>
+
+                <div class="plan-item">Day 1 → Module Revision</div>
+                <div class="plan-item">Day 2 → Quiz Practice</div>
+                <div class="plan-item">Day 3 → CAT Preparation</div>
+                <div class="plan-item">Day 4 → Weak Topic Review</div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+        <div class="side-column">
+
+            <!-- STATS -->
+            <div class="ai-card">
+
+                <h2>Learning Insights</h2>
+
+                <div class="stat-row">
+                    <span>Progress</span>
+                    <strong>60%</strong>
+                </div>
+
+                <div class="stat-row">
+                    <span>Attendance</span>
+                    <strong>85%</strong>
+                </div>
+
+                <div class="stat-row">
+                    <span>Quiz Average</span>
+                    <strong>72%</strong>
+                </div>
+
+                <div class="stat-row">
+                    <span>Risk Level</span>
+                    <strong style="color:#dd6b20;">Moderate</strong>
+                </div>
+
+            </div>
+
+
+            <!-- WEAK TOPICS -->
+            <div class="ai-card">
+
+                <h2>Weak Topics</h2>
+
+                <div class="topic-badge">SQL Joins</div>
+                <div class="topic-badge">Normalization</div>
+                <div class="topic-badge">Indexing</div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

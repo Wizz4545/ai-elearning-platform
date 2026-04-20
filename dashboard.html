@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Learner Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <body>
+
+    <nav class="navbar">
+
+    <!-- LEFT: Title / Logo -->
+    <div class="nav-logo">
+        <h3>AI E-Learning</h3>
+    </div>
+
+    <!-- CENTER: Navigation Tabs -->
+    <div class="nav-center">
+        <ul class="nav-links">
+            <li><a href="dashboard.html" class="active">Dashboard</a></li>
+            <li><a href="#">My Units</a></li>
+            <li><a href="#">Learning Path</a></li>
+            <li><a href="#">Progress</a></li>
+            <li><a href="#">Assessments</a></li>
+            <li><a href="profile.html">Profile</a></li>
+        </ul>
+    </div>
+
+    <!-- RIGHT: Logout -->
+   <div class="nav-right">
+    <div class="dropdown">
+        <button class="menu-btn">☰</button>
+
+        <div class="dropdown-content">
+            <a href="profile.html">Profile</a>
+            <a href="settings.html">Settings</a>
+            <a href="ai-preferences.html">AI Preferences</a>
+            <a href="#">Help & Support</a>
+            <hr>
+            <a href="index.html" class="logout">Logout</a>
+        </div>
+    </div>
+</div>
+
+
+</nav>
+
+
+
+    <main class="dashboard">
+
+    <!-- Profile Summary -->
+    <section class="card profile-card">
+        <h2>Welcome, Learner</h2>
+        <p><strong>Program:</strong> BSc Software Engineering</p>
+        <p><strong>Level:</strong> Year 2</p>
+    </section>
+
+    <!-- Current Units -->
+    <section class="section">
+        <h3>My Current Units</h3>
+
+        <div class="card-grid">
+            <div class="card unit-card">
+                <h4>Software Engineering</h4>
+                <p>Status: In Progress</p>
+                <button>Continue</button>
+            </div>
+
+            <div class="card unit-card">
+                <h4>Data Structures</h4>
+                <p>Status: In Progress</p>
+                <button>Continue</button>
+            </div>
+
+            <div class="card unit-card">
+                <h4>Database Systems</h4>
+                <p>Status: Not Started</p>
+                <button>Start</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Recommendations -->
+    <section class="card recommendation-card">
+        <h3>AI Recommended Learning Path</h3>
+        <ul>
+            <li>Revise Python Basics</li>
+            <li>Study Algorithms</li>
+            <li>Introduction to Machine Learning</li>
+        </ul>
+    </section>
+
+    <!-- Learning Analytics -->
+    <section class="card analytics-card">
+        <h3>Learning Progress</h3>
+        <p>Overall Completion</p>
+        <div class="progress-bar">
+            <div class="progress-fill" style="width:40%"></div>
+        </div>
+        <p>40% Completed</p>
+    </section>
+
+</main>
+
+
+</body>
+
+
+</body>
+</html>

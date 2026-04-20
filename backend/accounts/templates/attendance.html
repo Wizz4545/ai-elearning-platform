@@ -1,0 +1,26 @@
+<h1>{{ course.name }} Attendance</h1>
+
+<table>
+<tr>
+<th>Lesson</th>
+<th>Status</th>
+</tr>
+
+{% for item in attendance_list %}
+
+<tr>
+<td>{{ item.lesson.title }}</td>
+<td>
+{% if item.status == 'P' %}
+✔ Present
+{% elif item.status == 'A' %}
+❌ Absent
+{% else %}
+-
+{% endif %}
+</td>
+</tr>
+
+{% endfor %}
+
+</table>
